@@ -25,7 +25,7 @@ Sources: [Cloudflare R2 pricing](https://developers.cloudflare.com/r2/pricing/),
 ### Not yet verified
 
 - **France Travail pagination cap and rate limits.** Community sources disagree on the maximum result window per query. Phase 1 measures it against the live API and records the real numbers here; the ingestion partitions queries (department × date window) so it works whatever the exact cap is.
-- **France Travail token scope.** Default `api_offresdemploiv2 o2dsoffre`, configurable via `FT_SCOPE`. Confirmed when `techpulse doctor` first obtains a token.
+- **France Travail token endpoint and scope.** Confirmed from France Travail's Client Credentials docs on 2026-12-14: `POST https://authentification-partenaire.francetravail.io/connexion/oauth2/access_token?realm=/partenaire` (the old `entreprise.francetravail.fr` endpoint had an incident and is being replaced), scope `api_offresdemploiv2 o2dsoffre`. The token is only granted once the app is authorised for the API (ADR 010).
 
 ## Decision
 

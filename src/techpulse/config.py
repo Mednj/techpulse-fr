@@ -21,8 +21,10 @@ class Settings(BaseSettings):
     # --- France Travail (Offres d'emploi API v2) ---
     ft_client_id: str | None = None
     ft_client_secret: SecretStr | None = None
+    # Endpoint moved from entreprise.francetravail.fr in 2026 (France Travail docs, 4.1).
     ft_auth_url: str = (
-        "https://entreprise.francetravail.fr/connexion/oauth2/access_token?realm=%2Fpartenaire"
+        "https://authentification-partenaire.francetravail.io/connexion/oauth2/access_token"
+        "?realm=%2Fpartenaire"
     )
     ft_scope: str = "api_offresdemploiv2 o2dsoffre"
     ft_api_base_url: str = "https://api.francetravail.io/partenaire/offresdemploi/v2"
