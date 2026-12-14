@@ -35,7 +35,8 @@ class Settings(BaseSettings):
     adzuna_app_id: str | None = None
     adzuna_app_key: SecretStr | None = None
     adzuna_base_url: str = "https://api.adzuna.com/v1/api/jobs/fr"
-    adzuna_max_calls_per_day: int = 30
+    adzuna_max_calls_per_day: int = 0
+    """0 = Adzuna switched off (no free tier, ADR 010): nothing calls the API."""
 
     # --- Local LLM (Ollama) ---
     ollama_host: str = "http://localhost:11434"

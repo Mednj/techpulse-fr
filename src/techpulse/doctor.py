@@ -104,6 +104,10 @@ def check_adzuna(settings: Settings, http: httpx.Client) -> CheckResult:
         return CheckResult(
             name, Status.WARN, "ADZUNA_APP_ID / ADZUNA_APP_KEY not set (see docs/RUNBOOK.md)"
         )
+    if settings.adzuna_max_calls_per_day <= 0:
+        return CheckResult(
+            name, Status.WARN, "switched off (ADZUNA_MAX_CALLS_PER_DAY=0; no free tier, ADR 010)"
+        )
     try:
         response = http.get(
             f"{settings.adzuna_base_url.rstrip('/')}/search/1",

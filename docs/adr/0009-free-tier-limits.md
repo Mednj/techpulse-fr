@@ -16,7 +16,7 @@ TechPulse FR must run at €0. Every external service is used on its free tier, 
 | **Cloudflare Pages** | 500 builds per month, 1 concurrent build, 20-minute build timeout | 1 automatic deploy/day + manual ones ≈ 40/month | ~12× |
 | **GitHub Actions** | Standard GitHub-hosted runners are free for public repositories (confirmed in GitHub's January 2026 pricing update) | CI on every PR + daily deploy workflow | Unlimited while the repo is public |
 | **France Travail API** | Free with a registered app; rate limits and pagination caps apply | ~1 daily run | **To verify in Phase 1** (see below) |
-| **Adzuna API** (interim source, ADR 010) | Free developer tier "for evaluation"; quotas shown in the account dashboard | ~20–40 calls/day with `max_days_old=1` | **To record from the dashboard** |
+| **Adzuna API** (ADR 010) | **No free tier for ongoing use** (checked 2026-12-14): a new account gets **25 test calls** in total ("Pending Activation"). Paid "API Access" plan: 5,000 calls/month, 500/day | ~4 calls/day would be enough (≈170 new tech CDI offers/day) | **None at €0**: test calls used once to record sample data |
 | **Recherche d'entreprises API** | Free public API | Only new company names | To verify in Phase 4 |
 | **Telegram Bot API** | Free | A few messages/day | Very large |
 

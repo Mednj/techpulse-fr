@@ -13,4 +13,4 @@ One short file per decision: context → decision → consequences. The full lis
 | 007 | Gold layer as a versioned, enforced contract | to write (Phase 4) |
 | 008 | Aggregates only for third-party data in public outputs | to write (Phase 4) |
 | [009](0009-free-tier-limits.md) | Free-tier limits we rely on | accepted |
-| [010](0010-adzuna-interim-source.md) | Adzuna as interim source while France Travail access is pending | accepted |
+| [010](0010-adzuna-interim-source.md) | Sources while France Travail access is pending (Adzuna sample data, Jooble rejected) | accepted, revised |

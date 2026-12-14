@@ -115,7 +115,7 @@ flowchart LR
 
 ## 4. Data sources
 
-> **Status (2026-12-14):** France Travail made *Offres d'emploi v2* **restricted** in 2026; it can no longer be added to an app in self-service, and access is granted on request through the francetravail.io contact form. An access request is being sent. Until it is approved, **Adzuna (§4.1b) is the live source**. Both plug in at the ingestion layer and land in the same silver model, so switching or combining them needs no redesign (ADR 010).
+> **Status (2026-12-14):** France Travail made *Offres d'emploi v2* **restricted** in 2026; it can no longer be added to an app in self-service, and access is granted on request through the francetravail.io contact form. An access request was sent on 2026-12-14 (ticket INC2813495). **Adzuna turned out to have no free tier** (25 test calls only), so until France Travail answers there is **no live source**: development continues on 1,000 recorded Adzuna offers (ADR 010). Both plug in at the ingestion layer and land in the same silver model, so switching or combining them needs no redesign (ADR 010).
 
 ### 4.1 France Travail — Offres d'emploi API v2 (target primary source, access pending)
 
@@ -131,13 +131,13 @@ flowchart LR
 - **Useful fields (expected):** offer id, title, full description, creation/update dates, location (commune, postcode, coordinates), ROME code and label, company name (often missing or anonymised), contract type and nature, experience required, **structured `competences` list**, salary text, working hours, sector/NAF, company size band, origin (France Travail or a partner board, with URL).
 - **Why France Travail fits the CDI scope:** CDI is the largest contract type on France Travail, and offers come with full descriptions and a structured skills list. Coverage is still not the whole market (some companies only post on LinkedIn or their own career sites); the methodology page says so.
 
-### 4.1b Adzuna API (interim source)
+### 4.1b Adzuna API (sample data; live use needs a paid plan)
 
 - **What:** a job-search aggregator with a public REST API that covers France (`/v1/api/jobs/fr/search/{page}`). It republishes offers from many boards and career sites.
 - **Access:** free developer account at developer.adzuna.com → `app_id` + `app_key`, passed as query parameters. No payment details.
-- **Limits:** the free tier is meant for evaluation; exact call quotas are shown in the account dashboard and must be recorded in ADR 009 once the account exists. Third-party sources quote figures from ~1,000 calls/month to a few hundred/day, so the loader is designed for a **hard daily call budget** (`ADZUNA_MAX_CALLS_PER_DAY`) and an incremental window (`max_days_old=1`), never full sweeps.
-- **Query:** France, the IT jobs category, permanent contracts (Adzuna's contract-type filter, to be confirmed against the live API in Phase 1), 50 results per page, sorted by date.
-- **Fields:** id, title, description (**a truncated snippet, not the full text**), company, location hierarchy, category, contract type/time, salary min/max (sometimes Adzuna's estimate, flagged `salary_is_predicted`), created date, redirect URL.
+- **Limits:** no free tier for ongoing use: a new account gets 25 test calls; the paid "API Access" plan gives 5,000 calls/month. The test calls were used once to record 1,000 offers as sample data. If a paid plan is ever accepted, the loader uses a **hard daily call budget** (`ADZUNA_MAX_CALLS_PER_DAY`) and an incremental window (`max_days_old=1`); about 4 calls/day cover the ~170 new tech CDI offers/day.
+- **Query:** France, `category=it-jobs`, `permanent=1` (confirmed: all recorded offers are `permanent`), 50 results per page, sorted by date.
+- **Fields:** id, title, description (**cut at 500 characters**), company, location hierarchy, category, contract type/time, salary min/max (sometimes Adzuna's estimate, flagged `salary_is_predicted`), created date, redirect URL.
 - **Consequences for the design:**
   - Skill extraction runs on shorter text, so recall is lower; the evaluation set (§7.5) reports metrics per source.
   - No structured skills list (unlike France Travail's `competences`).

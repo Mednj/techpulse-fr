@@ -16,6 +16,19 @@ OLLAMA_TAGS = "http://localhost:11434/api/tags"
 def adzuna_keys(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ADZUNA_APP_ID", "app-id")
     monkeypatch.setenv("ADZUNA_APP_KEY", "super-secret-key")
+    monkeypatch.setenv("ADZUNA_MAX_CALLS_PER_DAY", "5")
+
+
+@respx.mock
+def test_adzuna_switched_off_makes_no_call(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("ADZUNA_APP_ID", "app-id")
+    monkeypatch.setenv("ADZUNA_APP_KEY", "super-secret-key")
+    route = respx.get(SEARCH_URL)
+    with httpx.Client() as http:
+        result = check_adzuna(Settings(), http)
+    assert result.status is Status.WARN
+    assert "switched off" in result.detail
+    assert not route.called
 
 
 def test_adzuna_without_keys_is_a_warning() -> None:

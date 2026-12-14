@@ -41,12 +41,15 @@ Never commit `.env`, and never paste the secret into an issue or a chat.
 
 The *Offres d'emploi v2* API is **restricted**: it can't be added to an app in self-service anymore, and access is requested through the francetravail.io contact form (see [ADR 010](adr/0010-adzuna-interim-source.md)). Until it's granted, `techpulse doctor` reports the France Travail token as refused (`invalid_client`). That's expected, and it's only a warning once Adzuna works.
 
-### 1.3c Get Adzuna API keys (interim source)
+### 1.3c Adzuna API keys (paid; used once for sample data)
+
+Adzuna has no free tier for ongoing use (25 test calls per account, see [ADR 010](adr/0010-adzuna-interim-source.md)). Keep `ADZUNA_MAX_CALLS_PER_DAY=0` unless a paid plan is in place; with 0, nothing calls Adzuna. The steps below are kept for reference.
 
 1. Create a free developer account at **developer.adzuna.com** (no payment details needed).
 2. Copy the **Application ID** and **Application Key** from the dashboard into `.env` as `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`.
 3. Note the call quotas shown in the dashboard and record them in [ADR 009](adr/0009-free-tier-limits.md); lower `ADZUNA_MAX_CALLS_PER_DAY` if needed.
-4. Run `uv run techpulse doctor`. The Adzuna line should say `keys work`. That check uses one API call.
+4. With a call budget above 0, `uv run techpulse doctor` checks the keys with one real API call.
+5. To record sample data: `uv run python scripts/record_adzuna_fixtures.py --pages 20` (one call per page; files go to the gitignored `data/fixtures/adzuna/`).
 
 ### 1.4 Prepare Ollama (can wait until Phase 3)
 
