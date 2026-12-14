@@ -2,9 +2,14 @@
 
 **An open data platform that measures the French tech job market:** which skills are rising, which companies are hiring, where the jobs are and what they pay, based on permanent (CDI) tech job offers.
 
-> 🚧 **Status: Phase 0 — project setup.** Nothing is published yet. Follow the build in the [delivery plan](docs/TECHNICAL_DESIGN.md#15-delivery-plan).
+> 🚧 **Status: Phase 1 — ingestion.** Offers load into the raw layer; France Travail API access is pending, so development runs on 1,000 recorded Adzuna offers. Nothing is published yet. Follow the build in the [delivery plan](docs/TECHNICAL_DESIGN.md#15-delivery-plan).
 
 ## How it works
+
+![TechPulse FR architecture and build status: sources, ingestion, dbt transform, publishing and consumers, coloured by what is built, waiting or planned](docs/images/architecture-status.png)
+
+<details>
+<summary>Same flow as a Mermaid diagram</summary>
 
 ```mermaid
 flowchart LR
@@ -17,6 +22,8 @@ flowchart LR
     DAG[Dagster] -. orchestrates .-> ING & DBT & LLM
     DAG -. alerts .-> TG[Telegram]
 ```
+
+</details>
 
 - **Free to run:** open-source tools and free tiers only, including a local LLM.
 - **Lakehouse:** raw data is never modified, kept 12 months, and every number can be rebuilt from it.
