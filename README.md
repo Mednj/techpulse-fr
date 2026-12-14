@@ -33,6 +33,7 @@ Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 uv sync
 cp .env.example .env    # add your France Travail API credentials
 uv run techpulse doctor
+uv run techpulse ingest adzuna --recording tests/fixtures/adzuna/recording   # loads 3 synthetic offers into data/bronze
 ```
 
 Setup details, including how to get France Travail credentials: [docs/RUNBOOK.md](docs/RUNBOOK.md).

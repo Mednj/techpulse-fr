@@ -1,0 +1,73 @@
+{
+ "__CLASS__": "Adzuna::API::Response::JobSearchResults",
+ "count": 3,
+ "mean": 52000,
+ "results": [
+  {
+   "__CLASS__": "Adzuna::API::Response::Job",
+   "id": "5000000001",
+   "adref": "synthetic-adref-1",
+   "title": "Data Engineer H/F",
+   "description": "Synthetic offer 1 for tests. Stack: Python, SQL, Docker. Not a real job.",
+   "created": "2026-12-11T09:00:00Z",
+   "redirect_url": "https://example.com/jobs/1",
+   "company": {
+    "__CLASS__": "Adzuna::API::Response::Company",
+    "display_name": "Exemple Data SAS"
+   },
+   "location": {
+    "__CLASS__": "Adzuna::API::Response::Location",
+    "area": [
+     "France",
+     "Ile-de-France",
+     "Paris"
+    ],
+    "display_name": "Paris"
+   },
+   "category": {
+    "__CLASS__": "Adzuna::API::Response::Category",
+    "label": "Emplois Informatique",
+    "tag": "it-jobs"
+   },
+   "contract_type": "permanent",
+   "salary_is_predicted": "0",
+   "latitude": 48.85,
+   "longitude": 2.35,
+   "salary_min": 45000,
+   "salary_max": 55000,
+   "contract_time": "full_time"
+  },
+  {
+   "__CLASS__": "Adzuna::API::Response::Job",
+   "id": "5000000002",
+   "adref": "synthetic-adref-2",
+   "title": "Développeur Python (F/H)",
+   "description": "Synthetic offer 2 for tests. Stack: Python, SQL, Docker. Not a real job.",
+   "created": "2026-12-12T09:00:00Z",
+   "redirect_url": "https://example.com/jobs/2",
+   "company": {
+    "__CLASS__": "Adzuna::API::Response::Company",
+    "display_name": "Société Fictive"
+   },
+   "location": {
+    "__CLASS__": "Adzuna::API::Response::Location",
+    "area": [
+     "France",
+     "Auvergne-Rhône-Alpes",
+     "Rhône",
+     "Lyon"
+    ],
+    "display_name": "Lyon"
+   },
+   "category": {
+    "__CLASS__": "Adzuna::API::Response::Category",
+    "label": "Emplois Informatique",
+    "tag": "it-jobs"
+   },
+   "contract_type": "permanent",
+   "salary_is_predicted": "0",
+   "latitude": 48.85,
+   "longitude": 2.35
+  }
+ ]
+}

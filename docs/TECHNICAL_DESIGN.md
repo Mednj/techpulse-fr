@@ -532,7 +532,7 @@ Local: `.env` (gitignored). CI: GitHub encrypted secrets, scoped per workflow. T
 | Phase | Scope | Definition of done |
 |---|---|---|
 | **0 · Setup** | Repo, uv, pre-commit, CI skeleton, `.env.example`, France Travail app registration, Ollama installed, free-tier limits verified | CI green on an empty project; API token obtained |
-| **1 · Ingestion** | Adzuna client (call budget, retries) first; France Travail client (auth, partitioning) once access is granted; dlt to bronze, recorded fixtures, CLI command | A daily run loads in-scope offers from every available source into bronze; tests pass offline |
+| **1 · Ingestion** | Adzuna client (call budget, retries) first; France Travail client (auth, partitioning) once access is granted; dlt to bronze, recorded fixtures, CLI command | A daily run loads in-scope offers from every available source into bronze; tests pass offline. **Status 2026-12-14:** Adzuna part done (`techpulse ingest adzuna`, 1,000 recorded offers in bronze); France Travail client waits for access |
 | **2 · Silver** | dbt project, staging, normalisation macros, PII scrub, dedup, parsed attributes, seeds | `dbt build` green with tests; dedup and PII tests in place |
 | **3 · Skills** | skills dictionary, structured + dictionary extraction in SQL, Ollama asset, labelled set, evaluation report | `fct_offer_skills` populated; evaluation report with P/R/F1 per method |
 | **4 · Gold + enrichment** | marts, model contracts, company resolution, geo | Gold `v1` documented and contract-enforced |

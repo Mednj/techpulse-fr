@@ -37,6 +37,7 @@ class Settings(BaseSettings):
     adzuna_base_url: str = "https://api.adzuna.com/v1/api/jobs/fr"
     adzuna_max_calls_per_day: int = 0
     """0 = Adzuna switched off (no free tier, ADR 010): nothing calls the API."""
+    adzuna_results_per_page: int = 50
 
     # --- Local LLM (Ollama) ---
     ollama_host: str = "http://localhost:11434"
@@ -46,6 +47,12 @@ class Settings(BaseSettings):
 
     # --- Storage ---
     warehouse_path: Path = Path("data/warehouse.duckdb")
+    bronze_path: Path = Path("data/bronze")
+    """Raw offers as the sources returned them. Deleted after 12 months (privacy policy)."""
+    state_path: Path = Path("data/state")
+    """Small run state, e.g. API calls used today."""
+    dlt_pipelines_dir: Path | None = None
+    """Where dlt keeps its working files. None = dlt's default (~/.dlt/pipelines)."""
 
     # --- Alerts (Telegram) ---
     telegram_bot_token: SecretStr | None = None

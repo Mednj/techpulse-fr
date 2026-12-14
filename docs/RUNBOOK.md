@@ -82,5 +82,32 @@ On Linux: `free -h` and `nvidia-smi` (if there's an NVIDIA GPU).
 | `uv run ruff check . && uv run ruff format --check .` | lint and format check |
 | `uv run mypy` | type check |
 | `uv run pytest` | tests (offline, no real API calls) |
+| `uv run techpulse ingest adzuna --recording data/fixtures/adzuna/<stamp>` | load a recording into bronze (no API calls) |
+| `uv run techpulse ingest adzuna` | live Adzuna load of the last day's offers; does nothing while `ADZUNA_MAX_CALLS_PER_DAY=0` |
 
-Later phases add: `techpulse ingest`, `techpulse build`, `techpulse publish`, and the Dagster UI.
+Later phases add: `techpulse build`, `techpulse publish`, and the Dagster UI.
+
+## 3. Ingestion (Phase 1)
+
+### 3.1 Where raw offers go
+
+Each load appends one JSON-lines file under `data/bronze/<source>/offers/<YYYY-MM-DD>/`, one row per offer, nested fields kept as the source returned them, plus `_source`, `_fetched_at`, `_loaded_at`, `_page` and dlt's `_dlt_load_id`. The `_dlt_*` folders next to `offers/` are dlt's own bookkeeping.
+
+Read bronze directly with DuckDB:
+
+```sql
+select count(*), min(created), max(created)
+from read_json_auto('data/bronze/adzuna/offers/*/*.jsonl');
+```
+
+Bronze is append-only: loading the same recording twice stores it twice. Silver (Phase 2) deduplicates on `(source, offer_id)`.
+
+### 3.2 Adzuna call budget
+
+Every live call, failed ones included, is counted in `data/state/adzuna_calls.json` **before** it is sent, per UTC day. When `ADZUNA_MAX_CALLS_PER_DAY` is reached the run stops cleanly and keeps what it fetched. Throttling (429) and server errors (5xx) are retried up to 3 times with exponential backoff, honouring `Retry-After`. Errors never print the app key.
+
+### 3.3 Privacy notes
+
+- dlt's anonymous usage telemetry is switched off in code (`RUNTIME__DLTHUB_TELEMETRY=false`).
+- Recordings of real offers stay in `data/` (gitignored). The test fixtures in `tests/fixtures/` are synthetic.
+- Bronze folders older than 12 months must be deleted (privacy policy); the retention job comes with orchestration (Phase 5).

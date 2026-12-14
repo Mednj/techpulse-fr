@@ -1,0 +1,13 @@
+{
+ "recorded_at": "2026-12-14T204827Z",
+ "source": "adzuna",
+ "query": {
+  "category": "it-jobs",
+  "permanent": 1,
+  "results_per_page": 2,
+  "sort_by": "date"
+ },
+ "pages": 2,
+ "offers": 3,
+ "note": "Synthetic data shaped like real Adzuna responses. No real offers."
+}

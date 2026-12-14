@@ -20,6 +20,9 @@ dist/
 build/
 *.egg-info/
 
+# dlt (local secrets only; config.toml is committed)
+.dlt/secrets.toml
+
 # dbt
 dbt/target/
 dbt/dbt_packages/

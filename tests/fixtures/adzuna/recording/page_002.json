@@ -1,0 +1,41 @@
+{
+ "__CLASS__": "Adzuna::API::Response::JobSearchResults",
+ "count": 3,
+ "mean": 52000,
+ "results": [
+  {
+   "__CLASS__": "Adzuna::API::Response::Job",
+   "id": "5000000003",
+   "adref": "synthetic-adref-3",
+   "title": "DevOps Engineer - CDI",
+   "description": "Synthetic offer 3 for tests. Stack: Python, SQL, Docker. Not a real job.",
+   "created": "2026-12-13T09:00:00Z",
+   "redirect_url": "https://example.com/jobs/3",
+   "company": {
+    "__CLASS__": "Adzuna::API::Response::Company",
+    "display_name": "Test Cloud SA"
+   },
+   "location": {
+    "__CLASS__": "Adzuna::API::Response::Location",
+    "area": [
+     "France",
+     "Occitanie",
+     "Haute-Garonne",
+     "Toulouse"
+    ],
+    "display_name": "Toulouse"
+   },
+   "category": {
+    "__CLASS__": "Adzuna::API::Response::Category",
+    "label": "Emplois Informatique",
+    "tag": "it-jobs"
+   },
+   "contract_type": "permanent",
+   "salary_is_predicted": "0",
+   "latitude": 48.85,
+   "longitude": 2.35,
+   "salary_min": 50000,
+   "salary_max": 60000
+  }
+ ]
+}

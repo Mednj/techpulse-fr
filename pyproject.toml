@@ -6,6 +6,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
+    "dlt>=1.5",
     "httpx>=0.28",
     "pydantic>=2.9",
     "pydantic-settings>=2.6",

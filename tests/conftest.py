@@ -7,7 +7,18 @@ import pytest
 
 from techpulse.config import get_settings
 
-_PREFIXES = ("FT_", "ADZUNA_", "OLLAMA_", "LLM_", "TELEGRAM_", "R2_", "WAREHOUSE_")
+_PREFIXES = (
+    "FT_",
+    "ADZUNA_",
+    "OLLAMA_",
+    "LLM_",
+    "TELEGRAM_",
+    "R2_",
+    "WAREHOUSE_",
+    "BRONZE_",
+    "STATE_",
+    "DLT_",
+)
 
 
 @pytest.fixture(autouse=True)
